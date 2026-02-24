@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Design Services | Global A/E Support & Consulting</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Alpine.js -->
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        [x-cloak] { display: none !important; }
+        .gradient-text {
+            background: linear-gradient(to right, #60a5fa, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-grid {
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        input, textarea, select {
+            background: rgba(255, 255, 255, 0.05) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: white !important;
+        }
+        input:focus, textarea:focus, select:focus {
+            border-color: #60a5fa !important;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-50 selection:bg-blue-500/30 font-sans" 
+      x-data="{ 
+        scrolled: false, 
+        mobileMenu: false, 
+        quoteModal: false,
+        careerModal: false,
+        loginModal: false,
+        adminMode: false,
+        newJobModal: false,
+        loginForm: { user: '', pass: '' },
+        loginError: false,
+        jobs: [
+            { id: 1, title: 'Senior Revit Modeler', type: 'Full-time', location: 'Remote', desc: 'Expertise in US Residential standards required.' },
+            { id: 2, title: 'MEP Engineer (CPD/CHD)', type: 'Contract', location: 'Remote', desc: 'Lead HVAC and Plumbing design for commercial projects.' }
+        ],
+        newJob: { title: '', type: 'Full-time', location: 'Remote', desc: '' },
+        applyForm: { name: '', email: '', phone: '', address: '', jobTitle: '' },
+        quoteForm: { name: '', email: '', phone: '', details: '' },
+        
+        handleLogin() {
+            if(this.loginForm.user === 'jaydeep' && this.loginForm.pass === 'jaydeep@123') {
+                this.adminMode = true;
+                this.loginModal = false;
+                this.loginError = false;
+                this.loginForm = { user: '', pass: '' };
+            } else {
+                this.loginError = true;
+            }
+        },
+
+        addJob() {
+            this.jobs.push({...this.newJob, id: Date.now()});
+            this.newJob = { title: '', type: 'Full-time', location: 'Remote', desc: '' };
+            this.newJobModal = false;
+        },
+        
+        sendQuote() {
+            const body = `Name: ${this.quoteForm.name}%0D%0AEmail: ${this.quoteForm.email}%0D%0APhone: ${this.quoteForm.phone}%0D%0A%0D%0ARequirements:%0D%0A${this.quoteForm.details}`;
+            window.location.href = `mailto:jsdsusa01@gmail.com?subject=Project Quote Request from ${this.quoteForm.name}&body=${body}`;
+            this.quoteModal = false;
+        },
+
+        submitApplication() {
+            const body = `APPLICANT DETAILS:%0D%0A%0D%0AName: ${this.applyForm.name}%0D%0AJob Title: ${this.applyForm.jobTitle}%0D%0AEmail: ${this.applyForm.email}%0D%0APhone: ${this.applyForm.phone}%0D%0AAddress: ${this.applyForm.address}%0D%0A%0D%0A--- NOTE TO APPLICANT ---%0D%0AIMPORTANT: Please attach your Resume/CV file to this email before sending!`;
+            window.location.href = `mailto:jsdsusa01@gmail.com?subject=Job Application: ${this.applyForm.jobTitle} - ${this.applyForm.name}&body=${body}`;
+            this.careerModal = false;
+        }
+      }">
+
+    <!-- Navigation -->
+    <nav :class="scrolled ? 'bg-slate-950/80 backdrop-blur-md py-4 border-b border-white/10' : 'bg-transparent py-6'" 
+         class="fixed w-full z-50 transition-all duration-300" @scroll.window="scrolled = (window.pageYOffset > 50)">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-tighter flex items-center gap-2 cursor-pointer" @click="window.scrollTo(0,0)">
+                <span class="gradient-text">JS</span>
+                <span>Design Services</span>
+            </div>
+            
+            <div class="hidden lg:flex gap-8 text-sm font-medium">
+                <a href="#expertise" class="hover:text-blue-400 transition-colors uppercase tracking-widest text-[10px]">Expertise</a>
+                <a href="#consulting" class="hover:text-blue-400 transition-colors uppercase tracking-widest text-[10px]">Consulting</a>
+                <a href="#offshoring" class="hover:text-blue-400 transition-colors uppercase tracking-widest text-[10px]">Support</a>
+                <a href="#careers" class="text-blue-400 hover:text-white transition-colors uppercase tracking-widest text-[10px] font-bold">Join Us</a>
+            </div>
+
+            <div class="hidden md:flex items-center gap-4">
+                <button @click="quoteModal = true" class="px-6 py-2 bg-white text-black text-xs font-bold rounded-full hover:bg-blue-500 hover:text-white transition-all duration-300">
+                    GET A QUOTE
+                </button>
+            </div>
+
+            <button class="lg:hidden p-2" @click="mobileMenu = !mobileMenu">
+                <i data-lucide="menu" x-show="!mobileMenu"></i>
+                <i data-lucide="x" x-show="mobileMenu"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Modals -->
+    <template x-if="true">
+        <div>
+            <!-- Login Modal -->
+            <div x-show="loginModal" x-cloak class="fixed inset-0 z-[120] flex items-center justify-center p-4">
+                <div class="absolute inset-0 bg-slate-950/95" @click="loginModal = false"></div>
+                <div class="glass-card w-full max-w-sm rounded-3xl p-8 relative">
+                    <h3 class="text-xl font-bold mb-6 text-center">Company Login</h3>
+                    <form @submit.prevent="handleLogin()" class="space-y-4">
+                        <input type="text" x-model="loginForm.user" required class="w-full px-4 py-3 rounded-xl text-sm" placeholder="Username">
+                        <input type="password" x-model="loginForm.pass" required class="w-full px-4 py-3 rounded-xl text-sm" placeholder="Password">
+                        <p x-show="loginError" class="text-red-500 text-[10px] font-bold uppercase text-center">Invalid Credentials</p>
+                        <button type="submit" class="w-full py-3 bg-blue-600 text-white font-bold rounded-xl hover:bg-blue-500 transition-all">Unlock Admin Panel</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Get a Quote Modal -->
+            <div x-show="quoteModal" x-cloak class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+                <div class="absolute inset-0 bg-slate-950/90 backdrop-blur-sm" @click="quoteModal = false"></div>
+                <div class="glass-card w-full max-w-xl rounded-3xl p-8 md:p-12 relative overflow-hidden">
+                    <button @click="quoteModal = false" class="absolute top-6 right-6 text-slate-500 hover:text-white"><i data-lucide="x"></i></button>
+                    <h2 class="text-3xl font-black italic mb-2 tracking-tighter">Request a <span class="gradient-text">Quote</span></h2>
+                    <p class="text-slate-400 text-sm mb-8">Tell us about your project requirements in the USA or Canada.</p>
+                    <form @submit.prevent="sendQuote()" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <input type="text" x-model="quoteForm.name" required class="w-full px-4 py-3 rounded-xl text-sm" placeholder="Full Name">
+                            <input type="email" x-model="quoteForm.email" required class="w-full px-4 py-3 rounded-xl text-sm" placeholder="Email Address">
+                        </div>
+                        <input type="tel" x-model="quoteForm.phone" class="w-full px-4 py-3 rounded-xl text-sm" placeholder="Mobile / Phone">
+                        <textarea x-model="quoteForm.details" required rows="4" class="w-full px-4 py-3 rounded-xl text-sm" placeholder="Brief project details..."></textarea>
+                        <button type="submit" class="w-full py-4 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition-all">Submit Request</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Job Application Modal -->
+            <div x-show="careerModal" x-cloak class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+                <div class="absolute inset-0 bg-slate-950/90 backdrop-blur-sm" @click="careerModal = false"></div>
+                <div class="glass-card w-full max-w-xl rounded-3xl p-8 md:p-12 relative overflow-hidden">
+                    <button @click="careerModal = false" class="absolute top-6 right-6 text-slate-500 hover:text-white"><i data-lucide="x"></i></button>
+                    <h2 class="text-3xl font-black italic mb-2 tracking-tighter">Submit <span class="gradient-text">Application</span></h2>
+                    <p class="text-slate-400 text-sm mb-6" x-text="'Applying for: ' + applyForm.jobTitle"></p>
+                    <form @submit.prevent="submitApplication()" class="space-y-4">
+                        <input type="text" x-model="applyForm.name" required class="w-full px-4 py-3 rounded-xl text-sm" placeholder="Your Name">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <input type="email" x-model="applyForm.email" required class="w-full px-4 py-3 rounded-xl text-sm" placeholder="Email Address">
+                            <input type="tel" x-model="applyForm.phone" required class="w-full px-4 py-3 rounded-xl text-sm" placeholder="Mobile Number">
+                        </div>
+                        <input type="text" x-model="applyForm.address" required class="w-full px-4 py-3 rounded-xl text-sm" placeholder="Current Location (City, Country)">
+                        <div class="p-4 border-2 border-dashed border-white/10 rounded-xl text-center bg-white/5">
+                            <i data-lucide="file-text" class="w-6 h-6 mx-auto mb-2 text-slate-500"></i>
+                            <p class="text-[10px] text-slate-400 uppercase tracking-widest font-bold">Resume Attachment</p>
+                            <p class="text-[9px] text-blue-400 mt-1 italic">Click Submit below, then attach your PDF in the email window.</p>
+                        </div>
+                        <button type="submit" class="w-full py-4 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl transition-all">Submit & Attach Resume</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Admin: Add Job Modal -->
+            <div x-show="newJobModal" x-cloak class="fixed inset-0 z-[110] flex items-center justify-center p-4">
+                <div class="absolute inset-0 bg-slate-950/95" @click="newJobModal = false"></div>
+                <div class="glass-card w-full max-w-md rounded-3xl p-8 relative">
+                    <h3 class="text-xl font-bold mb-4">Post New Job</h3>
+                    <div class="space-y-4">
+                        <input type="text" x-model="newJob.title" class="w-full px-4 py-3 rounded-xl text-sm" placeholder="Job Title (e.g. Revit Specialist)">
+                        <select x-model="newJob.type" class="w-full px-4 py-3 rounded-xl text-sm">
+                            <option>Full-time</option>
+                            <option>Contract</option>
+                            <option>Part-time</option>
+                        </select>
+                        <textarea x-model="newJob.desc" class="w-full px-4 py-3 rounded-xl text-sm" placeholder="Short description..."></textarea>
+                        <button @click="addJob()" class="w-full py-3 bg-white text-black font-bold rounded-xl">Post Job to Board</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-grid">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full max-w-6xl pointer-events-none">
+            <div class="absolute top-20 left-10 w-96 h-96 bg-blue-600/20 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 bg-purple-600/20 rounded-full blur-[120px]"></div>
+        </div>
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <h1 class="text-5xl md:text-8xl font-black mb-8 tracking-tight leading-tight">
+                Scale Your Firm with <br><span class="gradient-text">JS Design Services</span>
+            </h1>
+            <p class="text-lg md:text-xl text-slate-400 mb-10 max-w-3xl mx-auto">Providing high-standard Architectural, Structural, and MEP support for North American firms.</p>
+            <div class="flex flex-wrap gap-4 justify-center">
+                <a href="#consulting" class="px-8 py-4 bg-blue-600 text-white font-bold rounded-xl flex items-center gap-2 hover:scale-105 transition-transform">
+                    <i data-lucide="video"></i> View Consulting
+                </a>
+                <button @click="quoteModal = true" class="px-8 py-4 bg-slate-900 border border-white/10 font-bold rounded-xl hover:bg-slate-800 transition-colors">
+                    Request a Quote
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Expertise Section -->
+    <section id="expertise" class="py-24 border-t border-white/5 bg-slate-900/10">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-4xl md:text-6xl font-black italic mb-6 tracking-tighter uppercase">Core <span class="gradient-text">Expertise</span></h2>
+                <p class="text-slate-400">Our portfolio spans across multiple sectors with high-precision engineering and architectural support tailored for global standards.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Residential -->
+                <div class="glass-card p-8 rounded-3xl hover:border-blue-500/50 transition-all">
+                    <div class="w-12 h-12 bg-blue-500/20 rounded-2xl flex items-center justify-center mb-6 text-blue-400">
+                        <i data-lucide="home"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Residential Projects</h3>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-500"></i> Single & Double Storey Houses</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-500"></i> Multi-Unit Apartments</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-blue-500"></i> Luxury Villas & Townhouses</li>
+                    </ul>
+                </div>
+
+                <!-- Commercial -->
+                <div class="glass-card p-8 rounded-3xl hover:border-purple-500/50 transition-all">
+                    <div class="w-12 h-12 bg-purple-500/20 rounded-2xl flex items-center justify-center mb-6 text-purple-400">
+                        <i data-lucide="building-2"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Commercial & Retail</h3>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-500"></i> Restaurants, Cafes & Shops</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-500"></i> Corporate Office Complexes</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-purple-500"></i> Shopping Centers & Warehouses</li>
+                    </ul>
+                </div>
+
+                <!-- Institutional & Hospitality -->
+                <div class="glass-card p-8 rounded-3xl hover:border-emerald-500/50 transition-all">
+                    <div class="w-12 h-12 bg-emerald-500/20 rounded-2xl flex items-center justify-center mb-6 text-emerald-400">
+                        <i data-lucide="graduation-cap"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Institutional & Hospitality</h3>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> Schools, Colleges & Hospitals</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> Hotels, Resorts & Guest Houses</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i> Medical Clinics & Centers</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consulting Section (Hourly Pricing - $10 & $15 Page) -->
+    <section id="consulting" class="py-24 bg-slate-950">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-6xl font-black italic mb-6 tracking-tighter uppercase">Professional <span class="gradient-text">Consulting</span></h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">Expert design support at transparent, competitive hourly rates tailored for global scalability.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Architectural Support - $10 -->
+                <div class="glass-card rounded-[2rem] p-10 relative overflow-hidden group border-blue-500/20">
+                    <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i data-lucide="layout" class="w-24 h-24"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Architectural Support</h3>
+                    <p class="text-slate-400 text-sm mb-8">Revit modeling, 2D CAD drafting, and CD set preparation.</p>
+                    <div class="flex items-baseline gap-2 mb-10">
+                        <span class="text-6xl font-black italic text-blue-400">$10</span>
+                        <span class="text-slate-500 font-bold uppercase tracking-widest text-xs">/ Hour</span>
+                    </div>
+                    <button @click="quoteModal = true; quoteForm.details = 'Interested in $10/hr Architectural Support service.'" 
+                            class="w-full py-4 bg-white text-black font-black rounded-2xl hover:bg-blue-500 hover:text-white transition-all uppercase tracking-tighter shadow-xl">
+                        Book Now
+                    </button>
+                    <ul class="mt-8 space-y-4 text-xs font-bold text-slate-500 uppercase tracking-widest">
+                        <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-4 h-4 text-blue-500"></i> Revit Architecture Specialist</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-4 h-4 text-blue-500"></i> Precision Drafting</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-4 h-4 text-blue-500"></i> 24-Hour Feedback Cycle</li>
+                    </ul>
+                </div>
+
+                <!-- Engineering Consulting - $15 -->
+                <div class="glass-card rounded-[2rem] p-10 relative overflow-hidden group border-purple-500/30">
+                    <div class="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i data-lucide="zap" class="w-24 h-24"></i>
+                    </div>
+                    <div class="absolute top-6 left-6 px-3 py-1 bg-purple-500 text-white text-[10px] font-bold rounded-full uppercase tracking-widest">Most Requested</div>
+                    <h3 class="text-2xl font-bold mb-2 mt-8">Engineering & MEP</h3>
+                    <p class="text-slate-400 text-sm mb-8">Specialized HVAC, Plumbing, Electrical, and Structural design.</p>
+                    <div class="flex items-baseline gap-2 mb-10">
+                        <span class="text-6xl font-black italic text-purple-400">$15</span>
+                        <span class="text-slate-500 font-bold uppercase tracking-widest text-xs">/ Hour</span>
+                    </div>
+                    <button @click="quoteModal = true; quoteForm.details = 'Interested in $15/hr Engineering Consulting service.'" 
+                            class="w-full py-4 bg-purple-600 text-white font-black rounded-2xl hover:bg-purple-500 shadow-lg shadow-purple-500/20 transition-all uppercase tracking-tighter">
+                        Book Now
+                    </button>
+                    <ul class="mt-8 space-y-4 text-xs font-bold text-slate-500 uppercase tracking-widest">
+                        <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-4 h-4 text-purple-500"></i> Senior MEP Engineers</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-4 h-4 text-purple-500"></i> US/Canada Code Audit</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-4 h-4 text-purple-500"></i> Design Coordination</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Offshoring Support -->
+    <section id="offshoring" class="py-24 border-t border-white/5 bg-slate-900/10">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-5xl font-black italic mb-8 tracking-tighter">Your Global <span class="gradient-text">Offshore Hub.</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mt-16">
+                <div class="space-y-4">
+                    <h4 class="text-white font-bold uppercase tracking-widest text-xs">USA Compliance</h4>
+                    <p class="text-slate-400 text-sm">Design aligned with IBC, IRC, and ASHRAE standards.</p>
+                </div>
+                <div class="space-y-4">
+                    <h4 class="text-white font-bold uppercase tracking-widest text-xs">Canadian Standards</h4>
+                    <p class="text-slate-400 text-sm">Familiarity with NBC, BCBC, and OBC provincial amendments.</p>
+                </div>
+                <div class="space-y-4">
+                    <h4 class="text-white font-bold uppercase tracking-widest text-xs">Timezone Advantage</h4>
+                    <p class="text-slate-400 text-sm">Dedicated offshore teams providing overnight delivery cycles.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Careers Section -->
+    <section id="careers" class="py-24 border-t border-white/5 bg-slate-900/20">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div class="max-w-xl">
+                    <h2 class="text-4xl md:text-6xl font-black italic mb-4 tracking-tighter uppercase leading-none">Career <span class="gradient-text">Board</span></h2>
+                    <p class="text-slate-400">Join a team that drives international architecture and engineering excellence.</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button x-show="!adminMode" @click="loginModal = true" class="text-[10px] uppercase tracking-widest font-bold px-4 py-2 rounded-full border border-white/10 hover:bg-white/5 transition-colors">
+                        Admin Access
+                    </button>
+                    <button x-show="adminMode" @click="adminMode = false" class="text-[10px] uppercase tracking-widest font-bold px-4 py-2 rounded-full border border-red-500/30 text-red-400 hover:bg-red-500/10 transition-colors">
+                        Logout
+                    </button>
+                    <button x-show="adminMode" @click="newJobModal = true" class="px-6 py-2 bg-blue-600 text-white text-xs font-bold rounded-full hover:bg-blue-500 flex items-center gap-2">
+                        <i data-lucide="plus" class="w-3 h-3"></i> Post Job
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <template x-for="job in jobs" :key="job.id">
+                    <div class="glass-card p-8 rounded-3xl hover:border-blue-500/50 transition-all flex flex-col group">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="px-3 py-1 bg-blue-500/10 text-blue-400 text-[10px] font-bold uppercase rounded-full" x-text="job.type"></span>
+                            <span class="text-slate-500 text-[10px] font-bold uppercase tracking-widest" x-text="job.location"></span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-white group-hover:text-blue-400 transition-colors" x-text="job.title"></h3>
+                        <p class="text-slate-400 text-sm mb-6 flex-grow" x-text="job.desc"></p>
+                        
+                        <div class="flex items-center gap-4 mt-auto">
+                            <button @click="applyForm.jobTitle = job.title; careerModal = true" 
+                                    class="flex-grow py-3 bg-white/5 border border-white/10 hover:bg-white hover:text-black text-white text-xs font-bold rounded-xl transition-all uppercase tracking-widest">
+                                Apply Now
+                            </button>
+                            <button x-show="adminMode" @click="jobs = jobs.filter(j => j.id !== job.id)" class="p-3 bg-red-500/10 text-red-500 rounded-xl hover:bg-red-500 hover:text-white transition-all">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </template>
+                <div class="glass-card p-8 rounded-3xl border-dashed border-white/20 flex flex-col justify-center text-center bg-transparent">
+                    <div class="p-4 bg-white/5 rounded-full w-fit mx-auto mb-4">
+                        <i data-lucide="mail" class="w-6 h-6 text-slate-500"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2">No relevant opening?</h3>
+                    <p class="text-slate-400 text-xs mb-6">Send your profile to our talent pool.</p>
+                    <button @click="applyForm.jobTitle = 'General Application'; careerModal = true" 
+                            class="py-3 px-6 bg-slate-900 border border-white/10 hover:border-white text-white text-[10px] font-bold rounded-xl transition-all uppercase tracking-widest">
+                        Submit CV
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="pt-32 pb-16 bg-slate-950 border-t border-white/5">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl md:text-7xl font-black mb-8 tracking-tighter italic">Connect with <span class="gradient-text">JS Design.</span></h2>
+            <a href="mailto:jsdsusa01@gmail.com" class="text-xl md:text-4xl font-medium border-b-2 border-white/10 hover:border-blue-500 transition-all py-2 inline-flex items-center gap-4 break-all">
+                jsdsusa01@gmail.com <i data-lucide="send" class="w-6 h-6"></i>
+            </a>
+            <div class="flex flex-col md:flex-row justify-between items-center mt-24 text-[10px] text-slate-500 uppercase tracking-[0.2em] font-bold gap-8">
+                <div>© 2024 JS Design Services | All Rights Reserved</div>
+                <div class="flex gap-12">
+                    <a href="#expertise" class="hover:text-white">Expertise</a>
+                    <a href="#consulting" class="hover:text-white">Consulting</a>
+                    <a href="#careers" class="hover:text-white">Careers</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('load', () => {
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
